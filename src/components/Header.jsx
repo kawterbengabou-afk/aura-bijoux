@@ -80,8 +80,8 @@ export default function Header({ searchQuery = '', onSearchChange, activeCategor
               <MenuOutlined style={{ fontSize: 19 }} />
             </button>
 
-            <Link to="/" className="header-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img src="/images/logo.png.jpg" alt="Aura Bijoux" className="header-logo-img" />
+            <Link to="/" className="header-brand" onClick={() => window.scrollTo(0, 0)}>
+              <img src="/images/logo.png.jpg" alt="Aura Bijoux" className="header-logo-img" decoding="async" />
               <div className="header-brand-text">
                 <span className="header-brand-name">AURA BIJOUX</span>
                 <span className="header-brand-sub">Bijoux &amp; Accessoires</span>
@@ -179,6 +179,8 @@ export default function Header({ searchQuery = '', onSearchChange, activeCategor
             <img
               src="/images/logo.png.jpg"
               alt="Aura Bijoux"
+              loading="lazy"
+              decoding="async"
               style={{ width: 38, height: 38, objectFit: 'contain', mixBlendMode: 'multiply' }}
             />
             <span className="serif-title" style={{ fontSize: 20, fontWeight: 600, letterSpacing: '0.1em' }}>

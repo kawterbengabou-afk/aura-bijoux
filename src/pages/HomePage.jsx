@@ -102,6 +102,8 @@ export default function HomePage() {
               src="/images/hero.jpg"
               alt="Aura Bijoux — Collection de luxe"
               className="hero-bg-image"
+              decoding="async"
+              fetchPriority="high"
             />
             <div className="hero-banner-scrim" aria-hidden="true" />
 
@@ -213,6 +215,8 @@ export default function HomePage() {
                 src="/images/parure-red.jpg"
                 alt="Coffret cadeau Aura Bijoux"
                 className="editorial-img"
+                loading="lazy"
+                decoding="async"
               />
             </ScrollReveal>
             <ScrollReveal delay={120}>

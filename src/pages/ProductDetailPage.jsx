@@ -27,6 +27,7 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     let active = true;
     fetchProducts().then(({ data }) => {
       if (active) {
@@ -96,7 +97,7 @@ export default function ProductDetailPage() {
           <>
             <div className="product-detail-grid">
               <div className="detail-image-box">
-                <img src={product.image_url} alt={product.name} />
+                <img src={product.image_url} alt={product.name} decoding="async" />
               </div>
 
               <div>
@@ -117,19 +118,11 @@ export default function ProductDetailPage() {
                   {product.waterproof && <Tag color="gold">Waterproof</Tag>}
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 18 }}>
-                  <span style={{ fontSize: 28, fontWeight: 700, color: '#1F1F1F' }}>
-                    {formatPrice(product.price)}
-                  </span>
+                <div className="detail-price-row">
+                  <span className="detail-price">{formatPrice(product.price)}</span>
                   {product.compare_at_price &&
                     Number(product.compare_at_price) > Number(product.price) && (
-                      <span
-                        style={{
-                          fontSize: 16,
-                          color: '#9A9387',
-                          textDecoration: 'line-through',
-                        }}
-                      >
+                      <span className="detail-compare-price">
                         {formatPrice(product.compare_at_price)}
                       </span>
                     )}

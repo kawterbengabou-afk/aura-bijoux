@@ -18,6 +18,8 @@ export default function Footer() {
               <img
                 src="/images/logo.png.jpg"
                 alt="Aura Bijoux"
+                loading="lazy"
+                decoding="async"
                 style={{ width: 64, height: 64, objectFit: 'contain' }}
               />
             </div>

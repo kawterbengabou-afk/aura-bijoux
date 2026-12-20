@@ -83,7 +83,7 @@ export default function CheckoutPage() {
       const savedOrder = await createOrder(orderPayload, orderItems);
       setConfirmedOrder(savedOrder);
       clearCart();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
       message.success('Votre commande a bien été enregistrée !');
     } catch (err) {
       console.error(err);
@@ -410,6 +410,8 @@ export default function CheckoutPage() {
                       <img
                         src={item.image_url}
                         alt={item.name}
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: 60,
                           height: 70,
@@ -419,15 +421,15 @@ export default function CheckoutPage() {
                           flexShrink: 0,
                         }}
                       />
-                      <div style={{ flex: 1 }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
                         <div className="serif-title" style={{ fontSize: 16, fontWeight: 600 }}>
                           {item.name}
                         </div>
-                        <div style={{ fontSize: 12, color: '#767066' }}>
+                        <div style={{ fontSize: 12.5, color: '#5A544B' }}>
                           Qté : {item.quantity} × {formatPrice(item.price)}
                         </div>
                       </div>
-                      <strong style={{ fontSize: 14 }}>
+                      <strong style={{ fontSize: 15, fontWeight: 700, color: '#141210', whiteSpace: 'nowrap' }}>
                         {formatPrice(item.price * item.quantity)}
                       </strong>
                     </div>

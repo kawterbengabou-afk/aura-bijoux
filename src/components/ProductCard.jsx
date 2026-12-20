@@ -11,13 +11,13 @@ export default function ProductCard({ product }) {
 
   const goToDetail = () => {
     navigate(`/produit/${product.id}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   return (
     <article className="product-card">
       <div className="product-image-wrap" onClick={goToDetail}>
-        <img src={product.image_url} alt={product.name} loading="lazy" />
+        <img src={product.image_url} alt={product.name} loading="lazy" decoding="async" />
         <span className={`product-badge ${product.in_stock ? 'in-stock' : 'out-stock'}`}>
           {product.in_stock ? 'En stock' : 'Rupture de stock'}
         </span>

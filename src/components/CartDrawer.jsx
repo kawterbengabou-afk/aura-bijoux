@@ -91,6 +91,8 @@ export default function CartDrawer() {
               <img
                 src={item.image_url}
                 alt={item.name}
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: 78,
                   height: 92,
@@ -129,6 +131,8 @@ export default function CartDrawer() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 8,
                     marginTop: 10,
                   }}
                 >
@@ -146,7 +150,7 @@ export default function CartDrawer() {
                     />
                   </Space.Compact>
 
-                  <span style={{ fontWeight: 700, fontSize: 14 }}>
+                  <span style={{ fontWeight: 700, fontSize: 15, color: '#141210', whiteSpace: 'nowrap' }}>
                     {formatPrice(item.price * item.quantity)}
                   </span>
                 </div>
